@@ -1,0 +1,16 @@
+{
+  "evidence_type": "full_article",
+  "evidence_sufficient": true,
+  "evidence_length": 10000,
+  "checked_at": "2026-12-04",
+  "model": "qwen3:4b",
+  "source_url": "https://tarides.com/blog/2026-11-26-wax/",
+  "summary_generated": true,
+  "scope": "Actual publisher extraction and local Qwen3 generation through the running Ollama app. This checks execution and input availability, not independent factual accuracy.",
+  "worker_restart_activity_attempt": 2,
+  "saved_digest_rows": 1,
+  "collected_articles": 21,
+  "briefing_items": 3,
+  "full_text_grounding_rate": 0.3333,
+  "generation_failures": 0
+}

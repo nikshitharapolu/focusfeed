@@ -175,29 +175,26 @@ def _summarize_article(
             "video_url": article.get("video_url", ""),
         }
 
-    response = client.post(
-        OLLAMA_URL,
-        json={
-            "model": OLLAMA_MODEL,
-            "messages": [
-                {
-                    "role": "system",
-                    "content": SYSTEM_PROMPT,
-                },
-                {
-                    "role": "user",
-                    "content": _build_evidence(article),
-                },
-            ],
-            "stream": False,
-            "think": False,
-            "format": "json",
-            "options": {
-                "temperature": 0.1,
-                "num_predict": 300,
-            },
-        },
+    payload = {
+        "model": OLLAMA_MODEL,
+        "messages": [
+            {"role": "system", "content": SYSTEM_PROMPT},
+            {"role": "user", "content": _build_evidence(article)},
+        ],
+        "stream": False,
+        "think": False,
+        "format": "json",
+        "options": {"temperature": 0.1, "num_predict": 300},
+    }
+    response = client.post(OLLAMA_URL, json=payload)
+    gpu_failure = response.status_code == 500 and any(
+        message in response.text.lower()
+        for message in ("failed to create command queue", "failed to allocate buffer")
     )
+    if gpu_failure:
+        # Retry this generation on CPU when the local GPU backend cannot start.
+        payload["options"]["num_gpu"] = 0
+        response = client.post(OLLAMA_URL, json=payload)
 
     response.raise_for_status()
 
@@ -292,6 +289,7 @@ def generate_briefing(
                                 article.get("title", "")
                             ),
                             "error": str(exc),
+                            "stage": "model_generation" if isinstance(exc, httpx.HTTPStatusError) else "summarization",
                         }
                     )
     except httpx.ConnectError as exc:

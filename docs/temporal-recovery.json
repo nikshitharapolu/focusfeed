@@ -1,0 +1,26 @@
+{
+  "scope": "Local recovery verification. Live retrieval used a synthetic interest profile. A full-text article reached Qwen3, but the model returned a Metal-backend HTTP 500 and that item was omitted. Two feed previews were saved.",
+  "checked_at": "2026-12-04",
+  "workflow_activity_attempt": 2,
+  "saved_digest_rows_for_workflow": 1,
+  "collected_articles": 21,
+  "briefing_items": 2,
+  "full_text_grounding_rate": 0.0,
+  "automated_tests": {
+    "existing_unit_tests_passed": 9,
+    "postgres_temporal_restart_tests_passed": 2,
+    "concurrent_save_and_rollback_tests_passed": 1
+  },
+  "api_checks": [
+    "profile import",
+    "refresh accepted",
+    "status completed",
+    "persisted briefing returned",
+    "other account job rejected",
+    "missing job rejected",
+    "unauthenticated access rejected"
+  ],
+  "sdk_version": "1.37.0",
+  "temporal_cli_version": "1.10.1",
+  "generation_failure_observed": "Qwen3 Metal backend could not create a command queue."
+}

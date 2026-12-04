@@ -26,6 +26,7 @@ $("#refresh-digest").onclick = async () => {
         const briefing = await api("/api/briefing");
         renderDigest(briefing.items);
         out.textContent = `${result.summary_count} stories · ${result.collected_articles} candidates · ${result.metrics.near_duplicates_removed} near-duplicates removed · ${result.metrics.pipeline_seconds}s processing`;
+        if (result.failure_count) out.textContent += ` · ${result.failure_count} stories failed to summarize`;
         break;
       }
       if (!["queued", "started", "deferred", "scheduled"].includes(status))

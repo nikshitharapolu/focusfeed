@@ -70,7 +70,7 @@ Semantic similarity captures conceptual relevance, while TF-IDF preserves exact 
 |---|---|
 | Backend | Python, FastAPI, Pydantic |
 | Database | PostgreSQL, JSONB, psycopg |
-| Background jobs | Redis, RQ |
+| Background workflows | Temporal Python SDK, Temporal development server |
 | Information retrieval | Sentence Transformers, MiniLM, TF-IDF, cosine similarity |
 | RAG and NLP | Ollama, Qwen3:4b, Trafilatura, BeautifulSoup |
 | Data sources | GDELT, Google News RSS, Hacker News API |
@@ -116,7 +116,7 @@ ollama serve
 
 If Ollama is already running, the command may report that port `11434` is in use. That is expected.
 
-### 3. Start the API, worker, Redis, and PostgreSQL
+### 3. Start the API, worker, Temporal, and PostgreSQL
 
 From the repository root:
 
@@ -124,7 +124,7 @@ From the repository root:
 docker compose up --build
 ```
 
-Open <http://127.0.0.1:8000>.
+Open <http://127.0.0.1:8001>. Temporal workflow history is available at <http://127.0.0.1:8233>.
 
 ### 4. Use the application
 
@@ -137,10 +137,10 @@ Open <http://127.0.0.1:8000>.
 
 ## Run the API directly on macOS
 
-Start PostgreSQL through Docker and make a local Redis instance available on port 6379.
+Start PostgreSQL and the local Temporal development server through Docker.
 
 ```bash
-docker compose up -d postgres
+docker compose up -d postgres temporal
 ```
 
 Create an isolated Python environment:
@@ -150,22 +150,22 @@ python3 -m venv .venv
 source .venv/bin/activate
 python3 -m pip install -r requirements.txt
 export DATABASE_URL=postgresql://focusfeed:focusfeed@localhost:5432/focusfeed
-export REDIS_URL=redis://localhost:6379/0
+export TEMPORAL_ADDRESS=localhost:7233
 python3 -m uvicorn app.main:app --reload
 ```
 
 To process refreshes, run the worker from the repository root in a second
 terminal. Activate the same virtual environment and export the same
-`DATABASE_URL` and `REDIS_URL` values there first.
+`DATABASE_URL` and `TEMPORAL_ADDRESS` values there first.
 
 ```bash
-rq worker --url "$REDIS_URL" focusfeed
+python3 -m app.temporal_worker
 ```
 
 ## Useful endpoints
 
-Refreshes run in an RQ worker backed by Redis. Docker Compose starts both
-services. `POST /api/refresh` returns HTTP 202 and a job ID. The browser
+Refreshes run as Temporal workflows. Docker Compose starts the workflow server
+and Python worker. `POST /api/refresh` returns HTTP 202 and a job ID. The browser
 polls the account-scoped `GET /api/refresh/{job_id}` endpoint every two seconds
 and loads the briefing from PostgreSQL when the worker finishes. Scheduled
 refreshes use the same queue when enabled. The default Compose configuration
@@ -206,6 +206,71 @@ On 10 held-out BBC articles from XSum, the LoRA-tuned Qwen3-0.6B model produced 
 
 A separate blind AI review scored factual accuracy on the summary text alone at 4/10 for both models. The [fine-tuning instructions](finetuning/README.md) describe how to reproduce the experiment, and the [pilot results](finetuning/results/xsum-pilot/) include the automated report and blind review scores.
 
+### Durable refresh workflows
+
+Each refresh receives a unique workflow ID, returned as the existing `job_id`.
+The worker runs collection, ranking, and summarization as one heartbeating
+activity. A worker crash causes Temporal to retry that activity after its
+30-second heartbeat timeout. Processing before the database commit may run
+again from the beginning.
+
+The `digest_runs` table has one row per workflow ID. In a single PostgreSQL
+transaction, the activity inserts that record and updates the user's articles,
+ranked digest, briefing, and metrics. Concurrent attempts serialize on the user
+row. A retry after a successful commit returns the saved result, even if the
+worker crashed before acknowledging completion to Temporal.
+
+The Compose Temporal server persists its history in a named volume and is
+configured for local development. Keep Ollama running on the host.
+
+#### Recovery verification
+
+The [local recovery record](docs/temporal-recovery.json) records a real retrieval
+refresh on December 4, 2026. The worker was killed and restarted, the activity
+completed on attempt 2, and PostgreSQL contained exactly one saved run. It
+collected 21 articles and produced 2 feed previews. The completed briefing had zero full-text coverage. Subsequent diagnosis found
+that one full-text article reached Qwen3 but was omitted after a Metal-backend
+HTTP 500. The recorded recovery run did not complete Qwen3 inference.
+
+
+The integration test starts a real local Temporal server and worker subprocesses.
+It uses fixture article output in place of retrieval and LLM inference, while
+exercising the production workflow, heartbeat loop, and PostgreSQL commit logic.
+One case kills the worker during processing. Another exits immediately after
+commit and before activity acknowledgement. Both restart the worker, require an
+activity retry, and verify one saved digest and four matching state records.
+
+Run against a disposable PostgreSQL database with the project dependencies
+installed. The test creates and removes only its own test users.
+
+```bash
+FOCUSFEED_TEST_DATABASE_URL=postgresql://user:password@localhost:5432/testdb \
+  python3 -m pytest tests/test_temporal_recovery.py -q
+```
+
+For a real-data walkthrough, start a refresh in the browser, inspect its ID in
+Temporal's UI, run `docker compose kill -s SIGKILL worker`, and then
+`docker compose up -d worker`. Wait for completion and query the saved run,
+using its ID from the browser response or Temporal UI.
+
+```sql
+SELECT workflow_id, count(*) FROM digest_runs
+WHERE workflow_id = '<workflow ID>' GROUP BY workflow_id;
+```
+
+A [follow-up run with the normal Ollama app](docs/qwen-summary-check.json)
+completed on activity attempt 2 after another worker restart. It collected
+21 articles and saved 3 briefing items, including one full-text Qwen3 summary,
+with zero generation failures and exactly one saved digest.
+
+### Local model failures
+
+If Ollama returns a GPU command-queue or buffer-allocation error, FocusFeed retries
+the article once with CPU inference requested. If generation still fails, the
+refresh status shows how many stories failed. Metrics expose
+`summarization_failures` and `model_generation_failures` separately from
+`full_text_grounding_rate`, which describes the successfully produced items.
+
 ### Digest metrics
 
 FocusFeed records:
@@ -224,7 +289,7 @@ Future evaluation could add manually labeled Precision@K, NDCG@K, diversity-awar
 - Some publishers block automated full-text extraction or place content behind paywalls.
 - Images and videos depend on metadata exposed by each publisher.
 - Local summarization speed depends on the user's hardware.
-- Scheduled refreshes require the API, worker, Redis, PostgreSQL, and Ollama to remain running.
+- Scheduled refreshes require the API, worker, Temporal, PostgreSQL, and Ollama to remain running.
 - Development credentials in `docker-compose.yml` must be replaced before public deployment.
 
 ## Future improvements

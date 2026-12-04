@@ -39,6 +39,15 @@ def initialize_database() -> None:
                 PRIMARY KEY (user_id, state_key)
             )
         """)
+        database.execute("""
+            CREATE TABLE IF NOT EXISTS digest_runs (
+                workflow_id TEXT PRIMARY KEY,
+                user_id UUID NOT NULL REFERENCES users(id) ON DELETE CASCADE,
+                result JSONB NOT NULL,
+                outputs JSONB NOT NULL,
+                saved_at TIMESTAMPTZ NOT NULL DEFAULT NOW()
+            )
+        """)
 
 
 def read_state(user_id: str, key: str, default: Any = None) -> Any:
@@ -66,3 +75,39 @@ def list_user_ids_with_profiles() -> list[str]:
             "SELECT user_id::text AS id FROM user_state WHERE state_key = 'profile'"
         ).fetchall()
     return [row["id"] for row in rows]
+
+
+def read_digest_run(workflow_id: str, user_id: str) -> dict[str, Any] | None:
+    with connection() as database:
+        row = database.execute(
+            "SELECT result FROM digest_runs WHERE workflow_id = %s AND user_id = %s",
+            (workflow_id, user_id),
+        ).fetchone()
+    return row["result"] if row else None
+
+
+def save_digest_run(
+    workflow_id: str, user_id: str, outputs: dict[str, Any], result: dict[str, Any]
+) -> dict[str, Any]:
+    with connection() as database:
+        # Serialize commits for a user, including concurrent attempts of the same job.
+        database.execute("SELECT id FROM users WHERE id = %s FOR UPDATE", (user_id,))
+        existing = database.execute(
+            "SELECT result FROM digest_runs WHERE workflow_id = %s",
+            (workflow_id,),
+        ).fetchone()
+        if existing:
+            return existing["result"]
+        database.execute(
+            "INSERT INTO digest_runs (workflow_id, user_id, result, outputs) VALUES (%s, %s, %s, %s)",
+            (workflow_id, user_id, Jsonb(result), Jsonb(outputs)),
+        )
+        for key, value in outputs.items():
+            database.execute(
+                """INSERT INTO user_state (user_id, state_key, payload)
+                   VALUES (%s, %s, %s)
+                   ON CONFLICT (user_id, state_key) DO UPDATE
+                   SET payload = EXCLUDED.payload, updated_at = NOW()""",
+                (user_id, key, Jsonb(value)),
+            )
+    return result
