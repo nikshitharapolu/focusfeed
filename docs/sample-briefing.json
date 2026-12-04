@@ -1,0 +1,169 @@
+{
+  "sample_notice": "Saved output using explicit fictional interests. Production collection, ranking, extraction, and summarization functions were called directly for this demo. No real account data or live visitor input is used. Optional recipe key points were omitted for brevity; an AI-assisted source check corrected one numerical claim in the Wax summary. The affected item records the edit. This is not a benchmark of factual accuracy.",
+  "profile": {
+    "kind": "fictional",
+    "description": "A fictional reader following new technology, the markets, anime, and inspiration for their next meal.",
+    "interests": [
+      "AI & tech",
+      "Stock market",
+      "Anime",
+      "Cooking recipes"
+    ]
+  },
+  "selection_method": "Four explicit topic queries; two representative items selected per interest from the ranked results, with some original publisher links resolved separately. This is a curated demonstration, not an unmodified automatic top-eight selection or a new Temporal recovery test.",
+  "measurement_note": "A local four-interest sample on December 4, 2026. Two representative ranked stories were selected per interest; some original publisher links were resolved separately. Processing time covers collection, ranking, extraction, and generation, excluding editorial selection and link lookup. These measurements are not a quality benchmark or an average across runs.",
+  "briefing": {
+    "generated_at": "2026-12-04T18:14:01.755643+00:00",
+    "model": "qwen3:4b",
+    "items": [
+      {
+        "headline": "Wax: Rust-like Syntax for WebAssembly Compiles to Identical Instructions",
+        "summary": "Wax is a Rust-inspired syntax for writing WebAssembly that compiles to the same binary instructions as hand-written WAT code. Its OCaml toolchain converts between Wax and WebAssembly text and binary formats. In one file, about 480 lines of WAT become about 320 lines of Wax.",
+        "key_points": [
+          "Wax compiles to the same seven-byte binary as hand-written WAT code for simple functions",
+          "In one runtime file, about 480 lines of WAT become about 320 lines of Wax.",
+          "Wax supports bidirectional conversion between Wax and WebAssembly text/binary formats"
+        ],
+        "citation": {
+          "source": "Tarides (via Hacker News)",
+          "title": "Wax: A User-Friendly Syntax for WebAssembly",
+          "url": "https://tarides.com/blog/2026-11-26-wax/",
+          "published_at": "2026-12-04T15:12:21+00:00"
+        },
+        "evidence_type": "full_article",
+        "evidence_length": 10000,
+        "retrieval_category": "AI & tech",
+        "evidence_sufficient": true,
+        "editorial_review": {
+          "reviewer_type": "AI-assisted source check; not an independent human evaluation",
+          "note": "A numerical claim was corrected against the source: the approximately 480-to-320-line example concerns one file, not the entire 27,000-line runtime.",
+          "source_url": "https://tarides.com/blog/2026-11-26-wax/"
+        }
+      },
+      {
+        "headline": "Middlebury President Discusses Human Intelligence in AI Era",
+        "summary": "Middlebury's president highlighted the college's strategic focus on developing human intelligence forms like creative, entrepreneurial, civic, and global intelligence to prepare students for a world where AI is both a tool and a form of intelligence itself. The college aims to integrate technology with human intelligence without opposition, emphasizing complementary approaches to knowledge and ethics.",
+        "key_points": [
+          "Middlebury's strategic plan focuses on strengthening human intelligence across disciplines to prepare students for an AI-driven world",
+          "The college views AI as both a tool and a form of intelligence, emphasizing complementary rather than opposing relationships with human intelligence"
+        ],
+        "citation": {
+          "source": "Middlebury",
+          "title": "Human Intelligence in an Age of Artificial Intelligence - Middlebury",
+          "url": "https://www.middlebury.edu/stories/archive/2026/12/human-intelligence-age-artificial-intelligence",
+          "published_at": "2026-12-02T22:50:17+00:00"
+        },
+        "evidence_type": "full_article",
+        "evidence_length": 2256,
+        "retrieval_category": "AI & tech",
+        "evidence_sufficient": true
+      },
+      {
+        "headline": "Stocks Fall as OpenAI Report Revives Payoff Fears: Markets Wrap - Bloomberg.com",
+        "summary": "Stocks Fall as OpenAI Report Revives Payoff Fears: Markets Wrap Bloomberg.com",
+        "key_points": [],
+        "citation": {
+          "source": "Bloomberg.com",
+          "title": "Stocks Fall as OpenAI Report Revives Payoff Fears: Markets Wrap - Bloomberg.com",
+          "url": "https://news.google.com/rss/articles/CBMilAFBVV95cUxPWWNya1Q2QnhYYTBSbXZDYzgwQzA4YktTaktBSEQ2WEhsUEFMRGs0ZGcxRWhudzVvZ0NBeE1Pa1hhMnNlMzBUXzdVQUJFRXBab1E5TU1XSHVmVDdPRFFtSFdOUzhBaXotQ2lEVUJKZ1E1Mm04WkF0bnR1SC1WMURkZ3RVT0U2Q2NmYURIVjJSQU50Tm9Z?oc=5",
+          "published_at": "2026-12-04T16:40:35+00:00"
+        },
+        "evidence_type": "rss_summary",
+        "evidence_length": 77,
+        "retrieval_category": "Stock market",
+        "evidence_sufficient": false
+      },
+      {
+        "headline": "Stock Market Today, Dec. 1: Stocks Roar Back After a Brutal November. Is Wall Street Setting Up for a December Rally? - Yahoo Finance",
+        "summary": "Stock Market Today, Dec. 1: Stocks Roar Back After a Brutal November.",
+        "key_points": [],
+        "citation": {
+          "source": "Yahoo Finance",
+          "title": "Stock Market Today, Dec. 1: Stocks Roar Back After a Brutal November. Is Wall Street Setting Up for a December Rally? - Yahoo Finance",
+          "url": "https://news.google.com/rss/articles/CBMikwFBVV95cUxOc2FxbVJlQ012LURMem4xSTQxMmtoSHRFUlFrUlRLQ2lIclZmbDBGVjF1R1JsLUZRcGJiTHZ0anNUcnhYQmhnSVM1TU5UbnNEaGpUQkMwRlJnZElBcDM4V2s5RklFZ3ZrYUFnWFRUWTE4dEl5c0owRWtxNlBUbWQ1RXNhTGlNYjJtbEJtTjhGTEJWZHM?oc=5",
+          "published_at": "2026-12-01T22:01:02+00:00"
+        },
+        "evidence_type": "rss_summary",
+        "evidence_length": 131,
+        "retrieval_category": "Stock market",
+        "evidence_sufficient": false
+      },
+      {
+        "headline": "PSYREN Anime Announces 6 New Cast Members - Crunchyroll",
+        "summary": "PSYREN Anime Announces 6 New Cast Members Crunchyroll",
+        "key_points": [],
+        "citation": {
+          "source": "Crunchyroll",
+          "title": "PSYREN Anime Announces 6 New Cast Members - Crunchyroll",
+          "url": "https://www.crunchyroll.com/news/latest/2026/11/24/psyren-anime-new-cast-members",
+          "published_at": "2026-11-23T08:00:00+00:00"
+        },
+        "evidence_type": "rss_summary",
+        "evidence_length": 53,
+        "retrieval_category": "Anime",
+        "evidence_sufficient": false
+      },
+      {
+        "headline": "Pokémon Horizons Anime Confirms New Season Starting October 2027 in Latest Trailer - Crunchyroll",
+        "summary": "Pokémon Horizons Anime Confirms New Season Starting October 2027 in Latest Trailer Crunchyroll",
+        "key_points": [],
+        "citation": {
+          "source": "Crunchyroll",
+          "title": "Pokémon Horizons Anime Confirms New Season Starting October 2027 in Latest Trailer - Crunchyroll",
+          "url": "https://news.google.com/rss/articles/CBMiqAFBVV95cUxOVUowRTFpTTlHY3N4UTdXRVpOZ1F5MXFnT3VMNnFwSWZlZjBwVkthZW1sMWRmOTU0UFF6SEplVVJXaVVnM2RoU1dCc1dqLXZaejhnYXc3a3JaYmQwX2tkZnRmaXZ4aHY1UkY4dzFOLWlvcjhTZkxpNjM0d1g0WkNxS0hWVDRPOUQ5YjgxM25KUFgtWVBFenhpZXRQUFlNTTZSVEw5aTdLRmc?oc=5",
+          "published_at": "2026-11-27T16:54:00+00:00"
+        },
+        "evidence_type": "rss_summary",
+        "evidence_length": 94,
+        "retrieval_category": "Anime",
+        "evidence_sufficient": false
+      },
+      {
+        "headline": "2026 Bon Appétit Favorite Cookbooks Highlight Key Recipes",
+        "summary": "Bon Appétit staff selected 18 cookbooks from 2026 featuring diverse recipes including Herby Cottage Cheese Scones, Plantain and Black Bean Salad, and Kimchi Bolognese. The collection spans multiple cuisines with examples from authors like Yotam Ottolenghi and Carla Hall.",
+        "key_points": [],
+        "citation": {
+          "source": "Bon Appétit: Recipes, Cooking, Entertaining, Restaurants | Bon Appétit",
+          "title": "20 Recipes From Our Favorite Cookbooks of 2026 - Bon Appétit: Recipes, Cooking, Entertaining, Restaurants | Bon Appétit",
+          "url": "https://www.bonappetit.com/gallery/recipes-from-the-best-new-cookbooks-of-2026",
+          "published_at": "2026-12-01T18:00:00+00:00"
+        },
+        "evidence_type": "full_article",
+        "evidence_length": 1117,
+        "retrieval_category": "Cooking recipes",
+        "evidence_sufficient": true
+      },
+      {
+        "headline": "December Weeknight Dinners Guide for Workdays to Holidays",
+        "summary": "Delish offers 40 December recipes for cozy meals, holiday parties, and fast dinners. The guide covers Christmas, Hanukkah, and New Year's Eve celebrations with show-stopping dishes and desserts.",
+        "key_points": [],
+        "citation": {
+          "source": "Delish",
+          "title": "These December Weeknight Dinners Have You Covered From Workdays To Holidays - Delish",
+          "url": "https://www.delish.com/cooking/recipe-ideas/a74569069/december-dinner-recipes/",
+          "published_at": "2026-11-30T08:00:00+00:00"
+        },
+        "evidence_type": "full_article",
+        "evidence_length": 1140,
+        "retrieval_category": "Cooking recipes",
+        "evidence_sufficient": true
+      }
+    ]
+  },
+  "metrics": {
+    "generated_at": "2026-12-04T18:14:01.765038+00:00",
+    "collected_articles": 39,
+    "ranked_candidates": 39,
+    "duplicate_reduction_rate": 0.0,
+    "summarization_failures": 0,
+    "model_generation_failures": 0,
+    "briefing_items": 8,
+    "source_diversity": 7,
+    "full_text_grounding_rate": 0.5,
+    "feedback_count": 0,
+    "feedback_acceptance_rate": null,
+    "feedback_breakdown": {},
+    "pipeline_seconds": 97.567,
+    "timing_scope": "Collection, ranking, extraction, and generation; excludes time between stages, editorial selection, and original-link lookup."
+  }
+}
