@@ -16,7 +16,7 @@
     <a class="brand" href="#" aria-label="FocusFeed home">Focus<span>Feed</span><span class="brand-mark" aria-hidden="true">✳</span></a>
     <nav aria-label="Main navigation">
       <a href="#how-it-works">How it works</a>
-      <a class="repo-link" href="https://github.com/nikshitharapolu/focusfeed-final" target="_blank" rel="noopener noreferrer">View source</a>
+      <a class="repo-link" href="https://github.com/nikshitharapolu/focusfeed" target="_blank" rel="noopener noreferrer">View source</a>
     </nav>
   </header>
   <main>
@@ -46,7 +46,7 @@
     </section>
 
     <section id="how-it-works" class="method-section" aria-labelledby="method-title">
-      <div class="method-intro"><p class="eyebrow">Behind the briefing</p><h2 id="method-title">A small feed.<br>A complete pipeline.</h2><p>The full app turns a one-time activity export into an interest profile. This public sample starts with fictional interests, keeping personal data out of the demo.</p><a class="text-link" href="https://github.com/nikshitharapolu/focusfeed-final#system-architecture" target="_blank" rel="noopener noreferrer">Explore the architecture</a></div>
+      <div class="method-intro"><p class="eyebrow">Behind the briefing</p><h2 id="method-title">A small feed.<br>A complete pipeline.</h2><p>The full app turns a one-time activity export into an interest profile. This public sample starts with fictional interests, keeping personal data out of the demo.</p><a class="text-link" href="https://github.com/nikshitharapolu/focusfeed#system-architecture" target="_blank" rel="noopener noreferrer">Explore the architecture</a></div>
       <div class="pipeline">
         <article><span class="pipeline-symbol" aria-hidden="true">⌕</span><div><h3>Find what fits</h3><p>Retrieve stories from multiple sources. Rank them using semantic similarity, keyword matching, recency, and feedback.</p></div></article>
         <article><span class="pipeline-symbol" aria-hidden="true">≋</span><div><h3>Make room for variety</h3><p>Remove near-duplicate coverage and balance sources and topics before selecting the briefing.</p></div></article>
@@ -61,11 +61,11 @@
       <p class="measurement-note" id="measurement-note">A local sample using four explicit fictional interests and a balanced selection of stories. Counts and processing time describe this sample, rather than an average across runs.</p>
       <div class="engineering-notes">
         <details><summary><span><span class="detail-kicker">Separate reliability check</span>Worker restarted. One digest saved.</span><span class="expand-icon" aria-hidden="true">+</span></summary><div class="detail-body"><p>In an earlier technology-only refresh on December 4, 2026, the worker was stopped and restarted. Temporal completed the activity on attempt 2. PostgreSQL contained exactly one saved digest for that workflow, including a full-text Qwen3 summary and zero generation failures. This recovery check is separate from the four-interest sample above.</p><p>The database enforces a unique workflow ID and saves the briefing and run record in one transaction. A retry after a successful commit returns the existing result.</p><a href="qwen-summary-check.json" target="_blank" rel="noopener noreferrer">Read the verification record</a></div></details>
-        <details><summary><span><span class="detail-kicker">Separate fine-tuning pilot</span>Teaching a smaller model to follow the format.</span><span class="expand-icon" aria-hidden="true">+</span></summary><div class="detail-body"><p>A separate Qwen3-0.6B LoRA experiment tested 10 held-out XSum articles. Valid JSON improved from 1/10 base outputs to 10/10 fine-tuned outputs. Outputs meeting both JSON and 60-word limits improved from 1/10 to 8/10.</p><p>A blind AI review scored summary factual accuracy at 4/10 for both models. This small pilot supports improved formatting, not improved factual accuracy. The adapter is not used by the Qwen3:4b app shown here.</p><a href="https://github.com/nikshitharapolu/focusfeed-final/tree/main/finetuning" target="_blank" rel="noopener noreferrer">Explore the experiment and results</a></div></details>
+        <details><summary><span><span class="detail-kicker">Separate fine-tuning pilot</span>Teaching a smaller model to follow the format.</span><span class="expand-icon" aria-hidden="true">+</span></summary><div class="detail-body"><p>A separate Qwen3-0.6B LoRA experiment tested 10 held-out XSum articles. Valid JSON improved from 1/10 base outputs to 10/10 fine-tuned outputs. Outputs meeting both JSON and 60-word limits improved from 1/10 to 8/10.</p><p>A blind AI review scored summary factual accuracy at 4/10 for both models. This small pilot supports improved formatting, not improved factual accuracy. The adapter is not used by the Qwen3:4b app shown here.</p><a href="https://github.com/nikshitharapolu/focusfeed/tree/main/finetuning" target="_blank" rel="noopener noreferrer">Explore the experiment and results</a></div></details>
       </div>
     </section>
-    <section class="closing"><div><p class="eyebrow">Built by Nikshitha Rapolu</p><h2>Less noise. More signal.</h2><p>Explore the implementation, run it locally, or inspect the experiments.</p></div><a class="button primary" href="https://github.com/nikshitharapolu/focusfeed-final" target="_blank" rel="noopener noreferrer">Explore on GitHub</a></section>
+    <section class="closing"><div><p class="eyebrow">Built by Nikshitha Rapolu</p><h2>Less noise. More signal.</h2><p>Explore the implementation, run it locally, or inspect the experiments.</p></div><a class="button primary" href="https://github.com/nikshitharapolu/focusfeed" target="_blank" rel="noopener noreferrer">Explore on GitHub</a></section>
   </main>
-  <footer><a class="brand" href="#">Focus<span>Feed</span></a><p>Public sample · No accounts, uploads, or live model calls</p><a href="https://github.com/nikshitharapolu/focusfeed-final" target="_blank" rel="noopener noreferrer">Source code</a></footer>
+  <footer><a class="brand" href="#">Focus<span>Feed</span></a><p>Public sample · No accounts, uploads, or live model calls</p><a href="https://github.com/nikshitharapolu/focusfeed" target="_blank" rel="noopener noreferrer">Source code</a></footer>
 </body>
 </html>
