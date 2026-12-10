@@ -10,7 +10,7 @@ FocusFeed preserves the information value without the infinite scroll. A user up
 
 **[Try the live demo](https://nikshitharapolu.github.io/focusfeed/)** · No account or upload needed.
 
-The static demo in [`docs/`](docs/index.html) uses a fictional reader interested in **AI & tech, stock market, anime, and cooking recipes**. Visitors can filter by interest or evidence type, follow source citations, and inspect measured results. It requires no account, Instagram export, backend, or live model calls.
+The static demo in [`docs/`](docs/index.html) uses a fictional reader interested in **AI & tech, stock market, anime, and cooking recipes**. Visitors can filter by interest or evidence type, browse publisher thumbnails and labeled topic illustrations, expand summaries and evidence details, follow source citations, and inspect measured results. It requires no account, Instagram export, backend, or live model calls.
 
 The saved sample calls the production collection, ranking, extraction, and Qwen3 summarization functions with explicit topic queries. Two representative ranked stories are selected per interest, and some original publisher links are resolved separately. This curated demo is distinct from an unmodified automatic top-eight selection. Its measurements describe its own processing stages; the earlier Temporal worker-restart verification and the separate LoRA pilot are labeled independently.
 

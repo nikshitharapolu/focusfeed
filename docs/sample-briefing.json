@@ -38,55 +38,36 @@
           "reviewer_type": "AI-assisted source check; not an independent human evaluation",
           "note": "A numerical claim was corrected against the source: the approximately 480-to-320-line example concerns one file, not the entire 27,000-line runtime.",
           "source_url": "https://tarides.com/blog/2026-11-26-wax/"
+        },
+        "image": {
+          "path": "assets/wax.webp",
+          "alt": "Close-up of the Rosetta Stone used in the Wax article.",
+          "credit": "Tarides",
+          "original_url": "https://tarides.com/blog/images/rosetta_stone-1360w.webp",
+          "source_url": "https://tarides.com/blog/2026-11-26-wax/"
         }
       },
       {
-        "headline": "Middlebury President Discusses Human Intelligence in AI Era",
-        "summary": "Middlebury's president highlighted the college's strategic focus on developing human intelligence forms like creative, entrepreneurial, civic, and global intelligence to prepare students for a world where AI is both a tool and a form of intelligence itself. The college aims to integrate technology with human intelligence without opposition, emphasizing complementary approaches to knowledge and ethics.",
-        "key_points": [
-          "Middlebury's strategic plan focuses on strengthening human intelligence across disciplines to prepare students for an AI-driven world",
-          "The college views AI as both a tool and a form of intelligence, emphasizing complementary rather than opposing relationships with human intelligence"
-        ],
+        "headline": "2026 Bon Appétit Favorite Cookbooks Highlight Key Recipes",
+        "summary": "Bon Appétit staff selected 18 cookbooks from 2026 featuring diverse recipes including Herby Cottage Cheese Scones, Plantain and Black Bean Salad, and Kimchi Bolognese. The collection spans multiple cuisines with examples from authors like Yotam Ottolenghi and Carla Hall.",
+        "key_points": [],
         "citation": {
-          "source": "Middlebury",
-          "title": "Human Intelligence in an Age of Artificial Intelligence - Middlebury",
-          "url": "https://www.middlebury.edu/stories/archive/2026/12/human-intelligence-age-artificial-intelligence",
-          "published_at": "2026-12-02T22:50:17+00:00"
+          "source": "Bon Appétit: Recipes, Cooking, Entertaining, Restaurants | Bon Appétit",
+          "title": "20 Recipes From Our Favorite Cookbooks of 2026 - Bon Appétit: Recipes, Cooking, Entertaining, Restaurants | Bon Appétit",
+          "url": "https://www.bonappetit.com/gallery/recipes-from-the-best-new-cookbooks-of-2026",
+          "published_at": "2026-12-01T18:00:00+00:00"
         },
         "evidence_type": "full_article",
-        "evidence_length": 2256,
-        "retrieval_category": "AI & tech",
-        "evidence_sufficient": true
-      },
-      {
-        "headline": "Stocks Fall as OpenAI Report Revives Payoff Fears: Markets Wrap - Bloomberg.com",
-        "summary": "Stocks Fall as OpenAI Report Revives Payoff Fears: Markets Wrap Bloomberg.com",
-        "key_points": [],
-        "citation": {
-          "source": "Bloomberg.com",
-          "title": "Stocks Fall as OpenAI Report Revives Payoff Fears: Markets Wrap - Bloomberg.com",
-          "url": "https://news.google.com/rss/articles/CBMilAFBVV95cUxPWWNya1Q2QnhYYTBSbXZDYzgwQzA4YktTaktBSEQ2WEhsUEFMRGs0ZGcxRWhudzVvZ0NBeE1Pa1hhMnNlMzBUXzdVQUJFRXBab1E5TU1XSHVmVDdPRFFtSFdOUzhBaXotQ2lEVUJKZ1E1Mm04WkF0bnR1SC1WMURkZ3RVT0U2Q2NmYURIVjJSQU50Tm9Z?oc=5",
-          "published_at": "2026-12-04T16:40:35+00:00"
-        },
-        "evidence_type": "rss_summary",
-        "evidence_length": 77,
-        "retrieval_category": "Stock market",
-        "evidence_sufficient": false
-      },
-      {
-        "headline": "Stock Market Today, Dec. 1: Stocks Roar Back After a Brutal November. Is Wall Street Setting Up for a December Rally? - Yahoo Finance",
-        "summary": "Stock Market Today, Dec. 1: Stocks Roar Back After a Brutal November.",
-        "key_points": [],
-        "citation": {
-          "source": "Yahoo Finance",
-          "title": "Stock Market Today, Dec. 1: Stocks Roar Back After a Brutal November. Is Wall Street Setting Up for a December Rally? - Yahoo Finance",
-          "url": "https://news.google.com/rss/articles/CBMikwFBVV95cUxOc2FxbVJlQ012LURMem4xSTQxMmtoSHRFUlFrUlRLQ2lIclZmbDBGVjF1R1JsLUZRcGJiTHZ0anNUcnhYQmhnSVM1TU5UbnNEaGpUQkMwRlJnZElBcDM4V2s5RklFZ3ZrYUFnWFRUWTE4dEl5c0owRWtxNlBUbWQ1RXNhTGlNYjJtbEJtTjhGTEJWZHM?oc=5",
-          "published_at": "2026-12-01T22:01:02+00:00"
-        },
-        "evidence_type": "rss_summary",
-        "evidence_length": 131,
-        "retrieval_category": "Stock market",
-        "evidence_sufficient": false
+        "evidence_length": 1117,
+        "retrieval_category": "Cooking recipes",
+        "evidence_sufficient": true,
+        "image": {
+          "path": "assets/cookbooks.jpg",
+          "alt": "Grilled chicken featured in Bon Appétit’s cookbook recipe collection.",
+          "credit": "Bon Appétit",
+          "original_url": "https://assets.bonappetit.com/photos/69e2767d55ad7419395590fa/16:9/w_1280,c_limit/Ohana%20Style_Miso-Peanut%20Hibachi%20Chicken.jpg",
+          "source_url": "https://www.bonappetit.com/gallery/recipes-from-the-best-new-cookbooks-of-2026"
+        }
       },
       {
         "headline": "PSYREN Anime Announces 6 New Cast Members - Crunchyroll",
@@ -104,6 +85,68 @@
         "evidence_sufficient": false
       },
       {
+        "headline": "Stocks Fall as OpenAI Report Revives Payoff Fears: Markets Wrap - Bloomberg.com",
+        "summary": "Stocks Fall as OpenAI Report Revives Payoff Fears: Markets Wrap Bloomberg.com",
+        "key_points": [],
+        "citation": {
+          "source": "Bloomberg.com",
+          "title": "Stocks Fall as OpenAI Report Revives Payoff Fears: Markets Wrap - Bloomberg.com",
+          "url": "https://news.google.com/rss/articles/CBMilAFBVV95cUxPWWNya1Q2QnhYYTBSbXZDYzgwQzA4YktTaktBSEQ2WEhsUEFMRGs0ZGcxRWhudzVvZ0NBeE1Pa1hhMnNlMzBUXzdVQUJFRXBab1E5TU1XSHVmVDdPRFFtSFdOUzhBaXotQ2lEVUJKZ1E1Mm04WkF0bnR1SC1WMURkZ3RVT0U2Q2NmYURIVjJSQU50Tm9Z?oc=5",
+          "published_at": "2026-12-04T16:40:35+00:00"
+        },
+        "evidence_type": "rss_summary",
+        "evidence_length": 77,
+        "retrieval_category": "Stock market",
+        "evidence_sufficient": false
+      },
+      {
+        "headline": "Middlebury President Discusses Human Intelligence in AI Era",
+        "summary": "Middlebury's president highlighted the college's strategic focus on developing human intelligence forms like creative, entrepreneurial, civic, and global intelligence to prepare students for a world where AI is both a tool and a form of intelligence itself. The college aims to integrate technology with human intelligence without opposition, emphasizing complementary approaches to knowledge and ethics.",
+        "key_points": [
+          "Middlebury's strategic plan focuses on strengthening human intelligence across disciplines to prepare students for an AI-driven world",
+          "The college views AI as both a tool and a form of intelligence, emphasizing complementary rather than opposing relationships with human intelligence"
+        ],
+        "citation": {
+          "source": "Middlebury",
+          "title": "Human Intelligence in an Age of Artificial Intelligence - Middlebury",
+          "url": "https://www.middlebury.edu/stories/archive/2026/12/human-intelligence-age-artificial-intelligence",
+          "published_at": "2026-12-02T22:50:17+00:00"
+        },
+        "evidence_type": "full_article",
+        "evidence_length": 2256,
+        "retrieval_category": "AI & tech",
+        "evidence_sufficient": true,
+        "image": {
+          "path": "assets/middlebury.jpg",
+          "alt": "Middlebury president Ian Baucom speaking during a conversation.",
+          "credit": "Middlebury",
+          "original_url": "https://www.middlebury.edu/stories/sites/default/files/2026-12/ian_baucom_faculty_at_home26.jpg?fv=EbgWieyL",
+          "source_url": "https://www.middlebury.edu/stories/archive/2026/12/human-intelligence-age-artificial-intelligence"
+        }
+      },
+      {
+        "headline": "December Weeknight Dinners Guide for Workdays to Holidays",
+        "summary": "Delish offers 40 December recipes for cozy meals, holiday parties, and fast dinners. The guide covers Christmas, Hanukkah, and New Year's Eve celebrations with show-stopping dishes and desserts.",
+        "key_points": [],
+        "citation": {
+          "source": "Delish",
+          "title": "These December Weeknight Dinners Have You Covered From Workdays To Holidays - Delish",
+          "url": "https://www.delish.com/cooking/recipe-ideas/a74569069/december-dinner-recipes/",
+          "published_at": "2026-11-30T08:00:00+00:00"
+        },
+        "evidence_type": "full_article",
+        "evidence_length": 1140,
+        "retrieval_category": "Cooking recipes",
+        "evidence_sufficient": true,
+        "image": {
+          "path": "assets/december-dinners.jpg",
+          "alt": "Chicken with sage and almonds in a skillet, featured in Delish’s dinner collection.",
+          "credit": "Delish",
+          "original_url": "https://hips.hearstapps.com/hmg-prod/images/8f7146f4-9cbf-425a-8b90-133f09a68a5a.jpg?crop=0.666xw:1xh;0.137xw,0xh&resize=1200:*",
+          "source_url": "https://www.delish.com/cooking/recipe-ideas/a74569069/december-dinner-recipes/"
+        }
+      },
+      {
         "headline": "Pokémon Horizons Anime Confirms New Season Starting October 2027 in Latest Trailer - Crunchyroll",
         "summary": "Pokémon Horizons Anime Confirms New Season Starting October 2027 in Latest Trailer Crunchyroll",
         "key_points": [],
@@ -119,34 +162,19 @@
         "evidence_sufficient": false
       },
       {
-        "headline": "2026 Bon Appétit Favorite Cookbooks Highlight Key Recipes",
-        "summary": "Bon Appétit staff selected 18 cookbooks from 2026 featuring diverse recipes including Herby Cottage Cheese Scones, Plantain and Black Bean Salad, and Kimchi Bolognese. The collection spans multiple cuisines with examples from authors like Yotam Ottolenghi and Carla Hall.",
+        "headline": "Stock Market Today, Dec. 1: Stocks Roar Back After a Brutal November. Is Wall Street Setting Up for a December Rally? - Yahoo Finance",
+        "summary": "Stock Market Today, Dec. 1: Stocks Roar Back After a Brutal November.",
         "key_points": [],
         "citation": {
-          "source": "Bon Appétit: Recipes, Cooking, Entertaining, Restaurants | Bon Appétit",
-          "title": "20 Recipes From Our Favorite Cookbooks of 2026 - Bon Appétit: Recipes, Cooking, Entertaining, Restaurants | Bon Appétit",
-          "url": "https://www.bonappetit.com/gallery/recipes-from-the-best-new-cookbooks-of-2026",
-          "published_at": "2026-12-01T18:00:00+00:00"
+          "source": "Yahoo Finance",
+          "title": "Stock Market Today, Dec. 1: Stocks Roar Back After a Brutal November. Is Wall Street Setting Up for a December Rally? - Yahoo Finance",
+          "url": "https://news.google.com/rss/articles/CBMikwFBVV95cUxOc2FxbVJlQ012LURMem4xSTQxMmtoSHRFUlFrUlRLQ2lIclZmbDBGVjF1R1JsLUZRcGJiTHZ0anNUcnhYQmhnSVM1TU5UbnNEaGpUQkMwRlJnZElBcDM4V2s5RklFZ3ZrYUFnWFRUWTE4dEl5c0owRWtxNlBUbWQ1RXNhTGlNYjJtbEJtTjhGTEJWZHM?oc=5",
+          "published_at": "2026-12-01T22:01:02+00:00"
         },
-        "evidence_type": "full_article",
-        "evidence_length": 1117,
-        "retrieval_category": "Cooking recipes",
-        "evidence_sufficient": true
-      },
-      {
-        "headline": "December Weeknight Dinners Guide for Workdays to Holidays",
-        "summary": "Delish offers 40 December recipes for cozy meals, holiday parties, and fast dinners. The guide covers Christmas, Hanukkah, and New Year's Eve celebrations with show-stopping dishes and desserts.",
-        "key_points": [],
-        "citation": {
-          "source": "Delish",
-          "title": "These December Weeknight Dinners Have You Covered From Workdays To Holidays - Delish",
-          "url": "https://www.delish.com/cooking/recipe-ideas/a74569069/december-dinner-recipes/",
-          "published_at": "2026-11-30T08:00:00+00:00"
-        },
-        "evidence_type": "full_article",
-        "evidence_length": 1140,
-        "retrieval_category": "Cooking recipes",
-        "evidence_sufficient": true
+        "evidence_type": "rss_summary",
+        "evidence_length": 131,
+        "retrieval_category": "Stock market",
+        "evidence_sufficient": false
       }
     ]
   },
@@ -165,5 +193,6 @@
     "feedback_breakdown": {},
     "pipeline_seconds": 97.567,
     "timing_scope": "Collection, ranking, extraction, and generation; excludes time between stages, editorial selection, and original-link lookup."
-  }
+  },
+  "presentation_note": "Cards alternate interests for browsing. Publisher images retain source credits and original URLs. Other cards use decorative topic illustrations, not images of the reported event. Text previews are shortened in the interface; full saved summaries remain expandable."
 }

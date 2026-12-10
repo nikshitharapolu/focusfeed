@@ -6,6 +6,12 @@ const filters = [...document.querySelectorAll('[data-filter]')];
 const topicFilter = document.querySelector('#topic-filter');
 let items = [];
 let evidenceFilter = 'all';
+const topicStyles = {
+  'AI & tech': { key: 'tech', illustration: 'assets/topic-tech.svg' },
+  'Stock market': { key: 'markets', illustration: 'assets/topic-markets.svg' },
+  'Anime': { key: 'anime', illustration: 'assets/topic-anime.svg' },
+  'Cooking recipes': { key: 'cooking', illustration: 'assets/topic-cooking.svg' }
+};
 
 function node(tag, className, text) {
   const element = document.createElement(tag);
@@ -35,29 +41,86 @@ function formatDate(value) {
   }).format(date);
 }
 
-function storyCard(item) {
+function compactPreview(text, maximum = 185) {
+  if (text.length <= maximum) return text;
+  const shortened = text.slice(0, maximum);
+  return `${shortened.slice(0, shortened.lastIndexOf(' '))}…`;
+}
+
+function storyCover(item, topic, index) {
+  const cover = node('div', 'story-cover');
+  const illustration = node('img', 'cover-art');
+  illustration.src = topic.illustration;
+  illustration.alt = '';
+  illustration.setAttribute('aria-hidden', 'true');
+  illustration.width = 960;
+  illustration.height = 540;
+  cover.append(illustration);
+  const credit = node('span', 'cover-credit', 'Topic illustration');
+  const media = item.image;
+  if (media && /^assets\/[a-z0-9-]+\.(webp|jpg|png)$/.test(media.path)) {
+    const photo = node('img', 'cover-photo');
+    photo.src = media.path;
+    photo.alt = media.alt || '';
+    photo.loading = index < 2 ? 'eager' : 'lazy';
+    photo.decoding = 'async';
+    photo.width = 960;
+    photo.height = 540;
+    credit.textContent = `Image: ${media.credit}`;
+    photo.addEventListener('error', () => {
+      photo.remove();
+      credit.textContent = 'Topic illustration';
+    }, { once: true });
+    cover.append(photo);
+  }
+  const category = node('span', 'cover-topic');
+  const dot = node('span', 'topic-dot');
+  dot.setAttribute('aria-hidden', 'true');
+  category.append(dot, document.createTextNode(item.retrieval_category || 'Technology'));
+  cover.append(category, credit);
+  return cover;
+}
+
+function storyCard(item, index) {
   const full = item.evidence_type === 'full_article';
   const citation = item.citation || {};
+  const topic = topicStyles[item.retrieval_category] || topicStyles['AI & tech'];
   const card = node('article', 'story-card');
-  const eyebrow = node('div', 'card-eyebrow');
-  eyebrow.append(node('span', 'category', item.retrieval_category || 'Technology'),
-    node('span', `evidence-badge${full ? ' full' : ''}`, full ? 'Full-text AI summary' : 'Feed preview'));
-  card.append(eyebrow, node('h3', '', item.headline),
-    node('p', 'story-meta', `Via ${citation.source || 'source'} · ${formatDate(citation.published_at)}`),
-    node('p', 'story-summary', item.summary));
+  card.dataset.topic = topic.key;
+  card.append(storyCover(item, topic, index));
+  const body = node('div', 'story-body');
+  const topline = node('div', 'story-topline');
+  topline.append(node('span', `evidence-badge${full ? ' full' : ''}`, full ? 'Full-text AI summary' : 'Feed preview'));
+  const source = citation.source?.startsWith('Bon Appétit') ? 'Bon Appétit' : citation.source || 'Source';
+  const headline = node('h3', '', item.headline);
+  headline.title = item.headline;
+  const preview = compactPreview(item.summary || '');
+  body.append(topline, node('p', 'story-meta', `${source} · ${formatDate(citation.published_at)}`),
+    headline, node('p', 'story-summary', preview));
+  const details = node('details', 'story-details');
+  const toggle = node('summary');
+  const toggleIcon = node('span', 'story-details-icon', '+');
+  toggleIcon.setAttribute('aria-hidden', 'true');
+  toggle.append(node('span', '', full ? 'Summary & evidence' : 'About this preview'), toggleIcon);
+  details.append(toggle);
+  const detailBody = node('div', 'story-detail-body');
+  if (preview !== item.summary) detailBody.append(node('p', '', item.summary));
   if (full && item.key_points?.length) {
     const points = node('ul');
     for (const point of item.key_points) points.append(node('li', '', point));
-    card.append(points);
+    detailBody.append(points);
   }
-  card.append(node('p', 'relevance', full ? 'Based on extracted article text, using local Qwen3:4b.' : 'Full text unavailable. This preview is not an AI-written article summary.'));
+  detailBody.append(node('p', 'relevance', full ? 'Based on extracted article text, using local Qwen3:4b.' : 'Full text unavailable. This preview is not an AI-written article summary.'));
   if (item.editorial_review) {
-    card.append(node('p', 'review-note', 'AI-assisted source check: a numerical claim was corrected against the original article.'));
+    detailBody.append(node('p', 'review-note', 'AI-assisted source check: a numerical claim was corrected against the original article.'));
   }
+  details.append(detailBody);
+  body.append(details);
   const footer = node('div', 'card-footer');
   footer.append(externalLink(citation.url, 'Read original source', 'source-link'),
     node('span', 'evidence-length', full ? `${Number(item.evidence_length).toLocaleString('en-US')} input characters` : 'Limited source evidence'));
-  card.append(footer);
+  body.append(footer);
+  card.append(body);
   return card;
 }
 
@@ -84,7 +147,11 @@ async function loadBriefing() {
     if (!Array.isArray(sample.briefing?.items)) throw new Error('Invalid sample');
     items = sample.briefing.items;
     const interests = sample.profile.interests;
-    document.querySelector('#sample-interests').replaceChildren(...interests.map(interest => node('span', '', interest)));
+    document.querySelector('#sample-interests').replaceChildren(...interests.map(interest => {
+      const chip = node('span', 'interest-chip', interest);
+      chip.dataset.topic = (topicStyles[interest] || topicStyles['AI & tech']).key;
+      return chip;
+    }));
     if (sample.profile.description) document.querySelector('#profile-description').textContent = sample.profile.description;
     for (const interest of interests) {
       const option = node('option', '', interest);
