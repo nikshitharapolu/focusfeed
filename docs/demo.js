@@ -35,10 +35,10 @@ function formatDate(value) {
   }).format(date);
 }
 
-function storyCard(item, index) {
+function storyCard(item) {
   const full = item.evidence_type === 'full_article';
   const citation = item.citation || {};
-  const card = node('article', `story-card${full && index === 0 ? ' featured' : ''}`);
+  const card = node('article', 'story-card');
   const eyebrow = node('div', 'card-eyebrow');
   eyebrow.append(node('span', 'category', item.retrieval_category || 'Technology'),
     node('span', `evidence-badge${full ? ' full' : ''}`, full ? 'Full-text AI summary' : 'Feed preview'));
